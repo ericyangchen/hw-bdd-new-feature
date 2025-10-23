@@ -27,3 +27,16 @@ Then(/the director of "(.*)" should be "(.*)"/) do |movie_title, director_name|
   movie = Movie.find_by(title: movie_title)
   expect(movie.director).to eq(director_name)
 end
+
+When(/I select "(.*)" as the "(.*)" date/) do |date, field|
+  date_obj = Date.parse(date)
+  select date_obj.year.to_s, from: "movie_release_date_1i"  # year
+  select date_obj.strftime("%B"), from: "movie_release_date_2i"  # month
+  select date_obj.day.to_s, from: "movie_release_date_3i"  # day
+end
+
+When(/I delete the movie "(.*)"/) do |movie_title|
+  movie = Movie.find_by(title: movie_title)
+  visit movie_path(movie)
+  page.driver.submit :delete, movie_path(movie), {}
+end
